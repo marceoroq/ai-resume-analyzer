@@ -16,7 +16,7 @@
     "baseUrl": ".",
     "paths": {
       "~/*": ["./app/*"],
-      "constants/*": ["./constants/*"]
+      "@/*": ["./*"]
     },
     "esModuleInterop": true,
     "verbatimModuleSyntax": true,

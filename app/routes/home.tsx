@@ -2,7 +2,7 @@ import type { Route } from "./+types/home";
 
 import { Navbar } from "~/components/navbar";
 import { ResumeCard } from "~/components/resume-card";
-import { resumes } from "constants/index";
+import { resumes } from "@/constants";
 
 export function meta({}: Route.MetaArgs) {
   return [
