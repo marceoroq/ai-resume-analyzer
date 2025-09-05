@@ -1,4 +1,7 @@
 import type { Route } from "./+types/home";
+import { useNavigate } from "react-router";
+
+import { usePuterStore } from "~/lib/puter";
 
 import { Navbar } from "~/components/navbar";
 import { ResumeCard } from "~/components/resume-card";
@@ -16,6 +19,13 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function Home() {
+  const { auth } = usePuterStore();
+  const navigate = useNavigate();
+
+  if (!auth.isAuthenticated) {
+    return navigate("/auth?next=/");
+  }
+
   return (
     <main className="bg-[url('/images/bg-main.svg')] bg-cover bg-center">
       <Navbar />
